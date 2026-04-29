@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+         fx:controller="org.example.zamovlennia.MainController"
+         stylesheets="@style.css">
+    
+    <!-- Замовники -->
+    <Tab text="Замовники" closable="false">
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <HBox spacing="10">
+                <TextField fx:id="customerNameField" promptText="Найменування" />
+                <TextField fx:id="customerAddressField" promptText="Адреса" />
+                <TextField fx:id="customerPhoneField" promptText="Телефон" />
+                <TextField fx:id="customerContactField" promptText="Контактна особа" />
+                <Button text="Додати замовника" onAction="#addCustomer" />
+            </HBox>
+            <TableView fx:id="customerTable">
+                <columns>
+                    <TableColumn text="Найменування">
+                        <cellValueFactory><PropertyValueFactory property="name" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Адреса">
+                        <cellValueFactory><PropertyValueFactory property="address" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Телефон">
+                        <cellValueFactory><PropertyValueFactory property="phone" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Контактна особа">
+                        <cellValueFactory><PropertyValueFactory property="contactPerson" /></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+
+    <!-- Товари -->
+    <Tab text="Товари" closable="false">
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <HBox spacing="10">
+                <TextField fx:id="productDescField" promptText="Опис товару" />
+                <TextField fx:id="productPriceField" promptText="Ціна" />
+                <CheckBox fx:id="productDeliveryCheck" text="Доставка доступна" />
+                <Button text="Додати товар" onAction="#addProduct" />
+            </HBox>
+            <TableView fx:id="productTable">
+                <columns>
+                    <TableColumn text="Опис">
+                        <cellValueFactory><PropertyValueFactory property="description" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Ціна">
+                        <cellValueFactory><PropertyValueFactory property="price" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Доставка">
+                        <cellValueFactory><PropertyValueFactory property="deliveryAvailable" /></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+
+    <!-- Замовлення -->
+    <Tab text="Замовлення" closable="false">
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+            <HBox spacing="10">
+                <ComboBox fx:id="orderCustomerBox" />
+                <ComboBox fx:id="orderProductBox" />
+                <TextField fx:id="orderQuantityField" promptText="Кількість" />
+                <DatePicker fx:id="orderDatePicker" />
+                <Button text="Створити замовлення" onAction="#addOrder" />
+                <Button text="Оновити списки" onAction="#refreshComboBoxes" />
+            </HBox>
+            <TableView fx:id="orderTable">
+                <columns>
+                    <TableColumn text="Замовник">
+                        <cellValueFactory><PropertyValueFactory property="customer" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Товар">
+                        <cellValueFactory><PropertyValueFactory property="product" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Кількість">
+                        <cellValueFactory><PropertyValueFactory property="quantity" /></cellValueFactory>
+                    </TableColumn>
+                    <TableColumn text="Дата">
+                        <cellValueFactory><PropertyValueFactory property="orderDate" /></cellValueFactory>
+                    </TableColumn>
+                </columns>
+            </TableView>
+        </VBox>
+    </Tab>
+
+</TabPane>
